@@ -1,0 +1,55 @@
+/* 
+  Custom CSS Enhancements
+  Most styling is handled by Tailwind utility classes in index.html.
+  Use this file for specific behavior that is not convenient in Tailwind.
+*/
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar for modern look (Webkit browsers) */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1; /* Tailwind slate-300 */
+    border-radius: 20px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #94a3b8; /* Tailwind slate-400 */
+}
+
+/* Limit textarea resizing to vertical only and set constraints */
+.custom-textarea {
+    resize: vertical;
+    min-height: 100px;
+    max-height: 350px;
+}
+
+/* 
+  Optional animations for dynamically added rows 
+  You can apply this class using JS when adding a new row
+*/
+@keyframes fadeInRow {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeInRow 0.3s ease-out forwards;
+}
